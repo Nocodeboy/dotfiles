@@ -20,7 +20,6 @@ brew "ollama"        # modelos de IA en local (servicio + CLI)
 
 # ── Apps de productividad ─────────────────────────────
 cask "raycast"       # sustituto de Spotlight
-cask "rectangle"     # colocar ventanas con atajos
 cask "alt-tab"       # Alt+Tab estilo Windows
 cask "stats"         # CPU/RAM/temperatura en la barra
 cask "hiddenbar"     # ocultar iconos de la barra
