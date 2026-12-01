@@ -55,6 +55,8 @@ echo ""
 echo "→ Paso 3/5: instalando apps de $(basename "$BREWFILE") (tarda un rato, ve a por un café ☕)."
 echo "  Alguna app puede pedir otra vez la contraseña del Mac."
 echo ""
+# Homebrew 7 exige marcar como de confianza los taps de terceros (Supabase es oficial)
+brew tap supabase/tap >/dev/null 2>&1 && brew trust supabase/tap >/dev/null 2>&1 || true
 if brew bundle --file="$BREWFILE"; then
   echo "✔ Paso 3/5: todas las apps instaladas"
 else
