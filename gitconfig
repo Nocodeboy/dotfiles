@@ -14,3 +14,9 @@
 [credential "https://gist.github.com"]
 	helper =
 	helper = !/opt/homebrew/bin/gh auth git-credential
+
+# Identidad según la carpeta del proyecto (gana sobre el email por defecto de cada Mac)
+[includeIf "gitdir:~/Proyectos/kuestiona/"]
+	path = ~/dotfiles/gitconfig-kuestiona
+[includeIf "gitdir:~/Proyectos/personal/"]
+	path = ~/dotfiles/gitconfig-personal
