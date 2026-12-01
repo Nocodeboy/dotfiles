@@ -5,6 +5,15 @@
 
 DOT="$HOME/dotfiles"
 
+# Brewfile: el que se pase como argumento; si no, Brewfile.air en un MacBook Air y Brewfile en el resto
+if [ -n "$1" ]; then
+  BREWFILE="$1"
+elif system_profiler SPHardwareDataType 2>/dev/null | grep -q "MacBook Air"; then
+  BREWFILE="$DOT/Brewfile.air"
+else
+  BREWFILE="$DOT/Brewfile"
+fi
+
 echo ""
 echo "════════════════════════════════════════════"
 echo "  Instalador del Mac mini de Germán"
@@ -43,10 +52,10 @@ echo "✔ Paso 2/5: Homebrew listo ($(brew --version | head -1))"
 
 # 3) Apps y herramientas del Brewfile
 echo ""
-echo "→ Paso 3/5: instalando apps del Brewfile (tarda un rato, ve a por un café ☕)."
+echo "→ Paso 3/5: instalando apps de $(basename "$BREWFILE") (tarda un rato, ve a por un café ☕)."
 echo "  Alguna app puede pedir otra vez la contraseña del Mac."
 echo ""
-if brew bundle --file="$DOT/Brewfile"; then
+if brew bundle --file="$BREWFILE"; then
   echo "✔ Paso 3/5: todas las apps instaladas"
 else
   echo ""

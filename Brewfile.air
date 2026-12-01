@@ -1,0 +1,46 @@
+# Brewfile.air — MacBook Air de Germán (equipo de TRABAJO, versión ligera)
+# Sin IA local, Docker ni Tailscale. Lo usa instalar.sh automáticamente en un MacBook Air.
+# Uso manual:  brew bundle --file=~/dotfiles/Brewfile.air
+# Si algún nombre falla (Homebrew a veces los cambia): brew search <nombre>
+
+tap "supabase/tap"
+
+# ── Terminal y desarrollo ─────────────────────────────
+brew "git"
+brew "gh"            # GitHub CLI
+brew "mise"          # versiones de Node / Python / etc.
+brew "node"          # Node para las apps (plugins de Claude); en la terminal manda mise
+brew "uv"            # Python rápido (entornos y paquetes)
+brew "starship"      # prompt de la terminal
+brew "jq"
+brew "wget"
+brew "htop"
+brew "tree"
+brew "rclone"        # Google Drive desde terminal
+brew "supabase/tap/supabase"
+
+# ── Apps de productividad ─────────────────────────────
+cask "raycast"       # sustituto de Spotlight
+cask "alt-tab"       # Alt+Tab estilo Windows
+cask "stats"         # CPU/RAM/temperatura en la barra
+cask "hiddenbar"     # ocultar iconos de la barra
+cask "the-unarchiver"
+cask "appcleaner"    # desinstalar apps del todo
+cask "logi-options+" # teclado/ratón Logitech
+
+# ── Desarrollo ───────────────────────────────────────
+cask "ghostty"       # terminal
+cask "claude"        # app de escritorio de Claude
+
+# ── Navegación, nube y red ───────────────────────────
+cask "google-chrome"
+cask "google-drive"
+
+
+# ── Opcionales (quita el # si los quieres) ───────────
+# cask "1password"
+# cask "bitwarden"
+# cask "obsidian"
+# cask "spotify"
+# cask "whatsapp"
+# cask "vlc"

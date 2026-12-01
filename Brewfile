@@ -8,6 +8,7 @@ tap "supabase/tap"
 brew "git"
 brew "gh"            # GitHub CLI
 brew "mise"          # versiones de Node / Python / etc.
+brew "node"          # Node para las apps (plugins de Claude); en la terminal manda mise
 brew "uv"            # Python rápido (entornos y paquetes)
 brew "starship"      # prompt de la terminal
 brew "jq"
